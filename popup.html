@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhaiSpark - Quick Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            width: 350px;
+            padding: 16px;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .popup-container {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-icon {
+            font-size: 28px;
+        }
+
+        .header-text h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .header-text p {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .status-section {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .status-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .status-value {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #999;
+        }
+
+        .status-dot.connected {
+            background: #4caf50;
+        }
+
+        .status-dot.error {
+            background: #f44336;
+        }
+
+        .quick-select {
+            margin-bottom: 16px;
+        }
+
+        .quick-select label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .quick-select select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .action-btn {
+            padding: 12px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            background: #f8f8f8;
+            border-color: #667eea;
+        }
+
+        .action-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .action-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .main-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .shortcuts-info {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .shortcut-key {
+            font-family: monospace;
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <div class="popup-header">
+            <img src="icons/icon.svg" alt="KhaiSpark" class="header-icon" style="width: 36px; height: 36px;">
+            <div class="header-text">
+                <h2>KhaiSpark</h2>
+                <p>Your intelligent browsing companion</p>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <div class="status-row">
+                <span class="status-label">Status:</span>
+                <span class="status-value">
+                    <span id="status-dot" class="status-dot"></span>
+                    <span id="status-text">Checking...</span>
+                </span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Provider:</span>
+                <span class="status-value" id="current-provider">OpenAI</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Model:</span>
+                <span class="status-value" id="current-model">GPT-3.5 Turbo</span>
+            </div>
+        </div>
+
+        <div class="quick-select">
+            <label for="quick-provider">Quick Provider Switch:</label>
+            <select id="quick-provider">
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="openrouter">OpenRouter</option>
+            </select>
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn" id="quick-explain">
+                <div class="action-icon">💡</div>
+                <div class="action-label">Explain</div>
+            </button>
+            <button class="action-btn" id="quick-summarize">
+                <div class="action-icon">📝</div>
+                <div class="action-label">Summarize</div>
+            </button>
+            <button class="action-btn" id="quick-translate">
+                <div class="action-icon">🔄</div>
+                <div class="action-label">Translate</div>
+            </button>
+            <button class="action-btn" id="quick-improve">
+                <div class="action-icon">✨</div>
+                <div class="action-label">Improve</div>
+            </button>
+        </div>
+
+        <div class="main-actions">
+            <button class="btn btn-primary" id="open-sidebar">Open Sidebar</button>
+            <button class="btn btn-secondary" id="open-settings">Settings</button>
+        </div>
+
+        <div class="shortcuts-info">
+            <div class="shortcut-item">
+                <span>Toggle Sidebar:</span>
+                <span class="shortcut-key">Alt+Shift+A</span>
+            </div>
+            <div class="shortcut-item">
+                <span>Quick Ask:</span>
+                <span class="shortcut-key">Alt+A</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhaiSpark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+    <div id="sidebar-container">
+        <!-- Header -->
+        <div class="sidebar-header">
+            <div class="header-top">
+                <h2 class="sidebar-title">KhaiSpark</h2>
+                <div class="header-actions">
+                    <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme">🌙</button>
+                    <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+                    <button id="history-btn" class="icon-btn" title="History">📜</button>
+                    <button id="new-chat-btn" class="icon-btn" title="New Chat">➕</button>
+                    <button id="close-sidebar-btn" class="icon-btn" title="Close Sidebar">✕</button>
+                </div>
+            </div>
+            <div class="model-selector">
+                <select id="provider-select">
+                    <option value="openai">OpenAI</option>
+                    <option value="anthropic">Anthropic</option>
+                    <option value="openrouter">OpenRouter</option>
+                </select>
+                <div class="model-select-wrapper">
+                    <input type="text" id="model-search" placeholder="Search or select model..." readonly>
+                    <div id="model-dropdown" class="model-dropdown" style="display: none;">
+                        <input type="text" id="model-filter" placeholder="Type to search...">
+                        <div id="model-list" class="model-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions" id="quick-actions">
+            <button class="quick-action-btn" data-action="explain">
+                <span class="action-icon">💡</span>
+                <span class="action-text">Explain</span>
+            </button>
+            <button class="quick-action-btn" data-action="summarize">
+                <span class="action-icon">📝</span>
+                <span class="action-text">Summarize</span>
+            </button>
+            <button class="quick-action-btn" data-action="translate">
+                <span class="action-icon">🔄</span>
+                <span class="action-text">Translate</span>
+            </button>
+            <button class="quick-action-btn" data-action="improve">
+                <span class="action-icon">✨</span>
+                <span class="action-text">Improve</span>
+            </button>
+        </div>
+
+        <!-- Page Context -->
+        <div class="page-context" id="page-context">
+            <div class="context-header">
+                <span class="context-icon">🌐</span>
+                <span class="context-title">Current Page</span>
+            </div>
+            <div class="context-info">
+                <div class="context-url" id="context-url">Loading...</div>
+                <div class="context-selection" id="context-selection" style="display: none;">
+                    <span class="selection-label">Selected:</span>
+                    <span class="selection-text" id="selection-text"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-container" id="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be added here -->
+                <div class="welcome-message">
+                    <div class="welcome-icon"><img src="icons/icon.svg" alt="AI" style="width: 48px; height: 48px;"></div>
+                    <h3>Welcome to KhaiSpark!</h3>
+                    <p>I can help you understand web pages, answer questions, and assist with various tasks.</p>
+                    <p>Select text on the page or type a message below to get started.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-container">
+                <textarea
+                    id="message-input"
+                    placeholder="Ask me anything..."
+                    rows="1"
+                ></textarea>
+                <button id="send-btn" class="send-btn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-info">
+                <span id="token-count">0 tokens</span>
+                <span id="api-status" class="api-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Not configured</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Settings Panel (Hidden by default) -->
+        <div class="settings-panel" id="settings-panel" style="display: none;">
+            <div class="settings-header">
+                <h3>Settings</h3>
+                <button id="close-settings" class="close-btn">✕</button>
+            </div>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h4>API Configuration</h4>
+                    <div class="api-config">
+                        <div class="form-group">
+                            <label for="openai-key">OpenAI API Key</label>
+                            <input type="password" id="openai-key" placeholder="sk-...">
+                        </div>
+                        <div class="form-group">
+                            <label for="anthropic-key">Anthropic API Key</label>
+                            <input type="password" id="anthropic-key" placeholder="sk-ant-...">
+                        </div>
+                        <div class="form-group">
+                            <label for="openrouter-key">OpenRouter API Key</label>
+                            <input type="password" id="openrouter-key" placeholder="sk-or-...">
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>Chat Settings</h4>
+                    <div class="form-group">
+                        <label for="temperature">Temperature</label>
+                        <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.7">
+                        <span id="temperature-value">0.7</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="max-tokens">Max Tokens</label>
+                        <input type="number" id="max-tokens" min="100" max="4000" value="2000">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="stream-responses" checked>
+                            Stream responses
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-actions">
+                    <button id="save-settings" class="primary-btn">Save Settings</button>
+                    <button id="export-settings" class="secondary-btn">Export</button>
+                    <button id="import-settings" class="secondary-btn">Import</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Panel (Hidden by default) -->
+        <div class="history-panel" id="history-panel" style="display: none;">
+            <div class="history-header">
+                <h3>Chat History</h3>
+                <button id="close-history" class="close-btn">✕</button>
+            </div>
+            <div class="history-search">
+                <input type="text" id="history-search-input" placeholder="Search conversations...">
+            </div>
+            <div class="history-content" id="history-content">
+                <!-- History items will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="sidebar.js"></script>
+</body>
+</html>

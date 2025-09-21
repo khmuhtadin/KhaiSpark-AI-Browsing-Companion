@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x convert_mac.sh)",
+      "Bash(./convert_mac.sh)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
